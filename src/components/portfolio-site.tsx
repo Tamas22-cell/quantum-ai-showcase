@@ -919,7 +919,7 @@ export function PortfolioSite() {
         <AIProjectsShowcase />
 
         <section id="publications" aria-labelledby="book-title" className="border-b border-border px-5 py-10 sm:px-8">
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
           <div className="grid gap-6 rounded-xl border border-primary/30 bg-card p-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center">
             <img src="/qiskit-book-cover.svg" alt="Qiskit Engineering — Developer Preview Edition book cover" width={480} height={679} className="mx-auto h-auto w-full max-w-48 rounded-md" />
             <div className="min-w-0">
@@ -945,6 +945,21 @@ export function PortfolioSite() {
                 <a href="https://qiskit-engineering-reader.onrender.com/ai/read/1" target="_blank" rel="noopener noreferrer">Read the Book <ArrowUpRight aria-hidden="true" /></a>
               </Button>
               <p className="mt-2 text-xs text-muted-foreground">Registration or sign-in required.</p>
+            </div>
+          </div>
+          <div className="grid gap-6 rounded-xl border border-primary/30 bg-card p-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center">
+            <a href="https://qiskit-engineering-reader.onrender.com/circuits/register" target="_blank" rel="noopener noreferrer" aria-label="Register for Qiskit Quantum Circuits">
+              <img src="/qiskit-quantum-circuits-cover.svg" alt="Qiskit Quantum Circuits — From Beginner to Advanced book cover; click to register" width={480} height={679} className="mx-auto h-auto w-full max-w-48 rounded-md transition-transform hover:scale-[1.02]" />
+            </a>
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">Publications</p>
+              <h2 id="circuits-book-title" className="mt-3 text-3xl font-semibold tracking-tight">Qiskit Quantum Circuits</h2>
+              <p className="mt-2 text-muted-foreground">From Beginner to Advanced · 90 pages · English</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">A practical guide to building and understanding quantum circuits with Qiskit.</p>
+              <Button asChild variant="signal" className="mt-5">
+                <a href="https://qiskit-engineering-reader.onrender.com/circuits/register" target="_blank" rel="noopener noreferrer">Register / enter the book <ArrowUpRight aria-hidden="true" /></a>
+              </Button>
+              <p className="mt-2 text-xs text-muted-foreground">Click the cover or button to create a Circuits account.</p>
             </div>
           </div>
           </div>
