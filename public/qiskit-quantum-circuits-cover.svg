@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1040" role="img" aria-labelledby="title desc">
+<title id="title">Qiskit Quantum Circuits — From Beginner to Advanced</title>
+<desc id="desc">Blue quantum computing ebook cover with a Bloch sphere illustration.</desc>
+<defs>
+  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#103f9a"/><stop offset="1" stop-color="#071c57"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#1b5ec1" stop-opacity=".75"/><stop offset="1" stop-color="#071c57" stop-opacity="0"/></radialGradient>
+  <filter id="shine"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="720" height="1040" rx="24" fill="url(#bg)"/>
+<rect x="12" y="12" width="696" height="1016" rx="18" fill="none" stroke="#91eaff" stroke-opacity=".62" stroke-width="2"/>
+<ellipse cx="360" cy="535" rx="310" ry="325" fill="url(#glow)"/>
+<g fill="#fff" opacity=".7">
+<circle cx="72" cy="96" r="2"/><circle cx="164" cy="151" r="2"/><circle cx="574" cy="103" r="2"/><circle cx="642" cy="207" r="2"/><circle cx="108" cy="330" r="2"/><circle cx="598" cy="400" r="2"/><circle cx="78" cy="742" r="2"/><circle cx="626" cy="812" r="2"/><circle cx="191" cy="894" r="2"/><circle cx="524" cy="930" r="2"/>
+</g>
+<text x="360" y="118" text-anchor="middle" fill="#d9f2ff" font-family="Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="5">QISKIT</text>
+<text x="360" y="218" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="54" font-weight="800">QUANTUM</text>
+<text x="360" y="280" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="54" font-weight="800">CIRCUITS</text>
+<path d="M190 311h340" stroke="#ff80dc" stroke-width="4"/>
+<text x="360" y="366" text-anchor="middle" fill="#f2e7ff" font-family="Georgia,serif" font-style="italic" font-size="29">From Beginner to Advanced</text>
+<g transform="translate(360 586)">
+<circle r="190" fill="#0b347f" fill-opacity=".34" stroke="#b8f2ff" stroke-width="3"/>
+<ellipse rx="190" ry="64" fill="none" stroke="#a8eeff" stroke-opacity=".72" stroke-width="2"/>
+<ellipse rx="190" ry="126" fill="none" stroke="#a8eeff" stroke-opacity=".48" stroke-width="2"/>
+<ellipse rx="68" ry="190" fill="none" stroke="#a8eeff" stroke-opacity=".72" stroke-width="2"/>
+<ellipse rx="132" ry="190" fill="none" stroke="#a8eeff" stroke-opacity=".48" stroke-width="2"/>
+<path d="M0-190V190M-190 0H190" stroke="#b8f2ff" stroke-opacity=".75" stroke-width="2"/>
+<path d="M0 0 126-88" stroke="#ff8be4" stroke-width="5" filter="url(#shine)"/>
+<circle cx="126" cy="-88" r="10" fill="#fff" stroke="#ff8be4" stroke-width="5" filter="url(#shine)"/>
+<text x="0" y="-210" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="23">|0⟩</text>
+<text x="0" y="226" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="23">|1⟩</text>
+<text x="150" y="-98" fill="#fff" font-family="Arial,sans-serif" font-size="26">|ψ⟩</text>
+</g>
+<text x="360" y="850" text-anchor="middle" fill="#e8f8ff" font-family="Georgia,serif" font-size="25">|ψ⟩ = α|0⟩ + β|1⟩</text>
+<path d="M60 912 Q150 868 240 912T420 912T600 912T720 912" fill="none" stroke="#76eaff" stroke-width="3"/>
+<path d="M60 934 Q150 978 240 934T420 934T600 934T720 934" fill="none" stroke="#ff80dc" stroke-width="3"/>
+<text x="360" y="990" text-anchor="middle" fill="#b7d4ff" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">CLICK TO REGISTER AND OPEN THE BOOK</text>
+</svg>
