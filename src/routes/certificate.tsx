@@ -50,6 +50,17 @@ function CertificatePage() {
             className="h-auto w-full"
           />
         </a>
+        <p className="mt-4 text-sm text-muted-foreground">
+          Issued by{" "}
+          <a
+            href="https://heisenberginstitute.com/certificate-verification/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-primary underline underline-offset-4 hover:text-primary/80"
+          >
+            Heisenberg Institute · Certificate verification
+          </a>
+        </p>
       </div>
     </main>
   );
