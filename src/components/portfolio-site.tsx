@@ -1454,7 +1454,7 @@ export function PortfolioSite() {
             <SectionHeading
               index="04"
               title="Certifications"
-              copy="Verified certificates from university and professional courses, with links to their official credentials."
+              copy="Professional courses and certificates, with credential links where available."
             />
             <div className="grid gap-4 md:grid-cols-2">
               {portfolio.certifications.map((item, index) => {
@@ -1485,6 +1485,22 @@ export function PortfolioSite() {
                       <p className="mt-2 font-mono text-[10px] uppercase leading-5 text-muted-foreground">
                         {item.detail}
                       </p>
+                      {"imageHref" in item && item.imageHref ? (
+                        <a
+                          href={item.imageHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className={`mt-4 block max-w-xl overflow-hidden rounded border border-border-strong ${focusRing}`}
+                          aria-label={`Open certificate image: ${item.title}`}
+                        >
+                          <img
+                            src={item.imageHref}
+                            alt={`${item.title}, awarded to Tamás Németh on December 15, 2025`}
+                            loading="lazy"
+                            className="h-auto w-full"
+                          />
+                        </a>
+                      ) : null}
                       {"href" in item && item.href ? (
                         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                           <a
