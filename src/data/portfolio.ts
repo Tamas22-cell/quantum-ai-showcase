@@ -15,7 +15,7 @@ export type Project = {
 export const portfolio = {
   name: "Tamás Németh",
   brand: "Quantum AI Lab",
-  role: "AI & Quantum Computing Researcher",
+  role: "AI & Quantum Computing Engineer | Multi-Agent Systems | Python, LLMs & MCP | Cloud Engineering | Blockchain/Web3",
   intro:
     "Exploring intelligent agents, computational finance, and quantum algorithms at the boundary between research and practical systems.",
   navigation: [
@@ -103,6 +103,14 @@ export const portfolio = {
     },
   ],
   certifications: [
+    {
+      title: "Professional Certificate in Quantum Computing",
+      detail:
+        "Heisenberg Institute for AI and Quantum Computing · Issued Dec 15, 2025 · Credential ID HI-2025-NT9482",
+      verified: false,
+      href: "https://heisenberginstitute.com/verify",
+      imageHref: "/certificates/heisenberg-institute-quantum-computing.webp",
+    },
     {
       title: "CD0223EN: Monitoring and Observability for Application Developers",
       detail:
