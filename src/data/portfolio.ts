@@ -104,6 +104,13 @@ export const portfolio = {
   ],
   certifications: [
     {
+      title: "Professional Certificate in Quantum Computing",
+      detail:
+        "Heisenberg Institute for AI and Quantum Computing · Issued Dec 15, 2025 · Credential ID HI-2025-NT9482",
+      verified: false,
+      href: "/certificates/heisenberg-institute-quantum-computing.webp",
+    },
+    {
       title: "CD0223EN: Monitoring and Observability for Application Developers",
       detail:
         "IBM / edX · Verified Certificate · Issued Nov 14, 2026 · Credential ID 9acadc313fe9437e8894d3426e79869e",
