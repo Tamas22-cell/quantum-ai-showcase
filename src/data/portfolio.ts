@@ -108,7 +108,7 @@ export const portfolio = {
       detail:
         "Heisenberg Institute for AI and Quantum Computing · Issued Dec 15, 2025 · Credential ID HI-2025-NT9482",
       verified: false,
-      href: "/certificates/heisenberg-institute-quantum-computing.webp",
+      href: "/certificate",
     },
     {
       title: "CD0223EN: Monitoring and Observability for Application Developers",
