@@ -107,7 +107,8 @@ export const portfolio = {
       title: "Professional Diploma in Quantum Computing & Programming",
       detail: "University of Galway · December 2026 · NFQ Level 9 (as stated on submitted document; not independently verified)",
       verified: false,
-      href: "https://www.universityofgalway.ie/",
+      href: "/certificate/galway",
+      image: "/certificates/university-of-galway-quantum-computing.webp",
     },
     {
       title: "Professional Certificate in Quantum Computing",

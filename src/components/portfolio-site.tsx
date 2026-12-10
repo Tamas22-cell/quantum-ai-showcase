@@ -1464,15 +1464,32 @@ export function PortfolioSite() {
                     key={index}
                     className={`grid min-h-36 grid-cols-[auto_minmax(0,1fr)] gap-5 rounded-md border bg-card p-6 ${verified ? "border-primary/40" : "border-dashed border-border-strong"}`}
                   >
-                    <span
-                      className={`grid size-9 place-items-center rounded-sm border ${verified ? "border-primary/50 text-primary" : "border-border text-muted-foreground"}`}
-                    >
-                      {verified ? (
-                        <ShieldCheck className="size-4" aria-hidden="true" />
-                      ) : (
-                        <CircleDashed className="size-4" aria-hidden="true" />
-                      )}
-                    </span>
+                    {"image" in item && item.image ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open ${item.title}`}
+                        className={`grid h-20 w-16 place-items-center overflow-hidden rounded-sm border bg-white ${focusRing}`}
+                      >
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="h-full w-full object-contain"
+                          loading="lazy"
+                        />
+                      </a>
+                    ) : (
+                      <span
+                        className={`grid size-9 place-items-center rounded-sm border ${verified ? "border-primary/50 text-primary" : "border-border text-muted-foreground"}`}
+                      >
+                        {verified ? (
+                          <ShieldCheck className="size-4" aria-hidden="true" />
+                        ) : (
+                          <CircleDashed className="size-4" aria-hidden="true" />
+                        )}
+                      </span>
+                    )}
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3">
                         <h3 className="font-medium text-muted-foreground">{item.title}</h3>
