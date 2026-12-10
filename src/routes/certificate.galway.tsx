@@ -38,10 +38,10 @@ function GalwayDiplomaPage() {
           </p>
         </header>
         <a
-          href={diplomaImage}
+          href="https://www.universityofgalway.ie/"
           target="_blank"
           rel="noreferrer"
-          aria-label="Open the diploma image at full size"
+          aria-label="Open the University of Galway website"
           className="mx-auto block w-fit overflow-hidden rounded-md border border-border bg-white"
         >
           <img
@@ -59,7 +59,7 @@ function GalwayDiplomaPage() {
           >
             University of Galway website
           </a>
-          {" · "}Click the diploma to open the full-size image.
+          {" · "}Click the diploma to open the University of Galway website.
         </p>
       </div>
     </main>

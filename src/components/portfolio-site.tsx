@@ -1475,7 +1475,20 @@ export function PortfolioSite() {
                     </span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="font-medium text-muted-foreground">{item.title}</h3>
+                        <h3 className="font-medium text-muted-foreground">
+                          {item.href === "/certificate/galway" ? (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`hover:text-primary hover:underline ${focusRing}`}
+                            >
+                              {item.title}
+                            </a>
+                          ) : (
+                            item.title
+                          )}
+                        </h3>
                         <span
                           className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${verified ? "border-primary/50 text-primary" : "border-border-strong text-muted-foreground"}`}
                         >
