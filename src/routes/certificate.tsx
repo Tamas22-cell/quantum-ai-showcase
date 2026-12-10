@@ -1,21 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const certificateImage = "/certificates/heisenberg-institute-quantum-computing.webp";
+const diplomaImage = "/certificates/university-of-galway-quantum-computing.webp";
 
 export const Route = createFileRoute("/certificate")({
   head: () => ({
     meta: [
-      { title: "Professional Certificate in Quantum Computing — Tamás Németh" },
+      { title: "Professional Diploma in Quantum Computing — Tamás Németh" },
       {
         name: "description",
-        content: "Professional Certificate in Quantum Computing awarded to Tamás Németh.",
+        content:
+          "Professional Diploma in Quantum Computing & Programming from the University of Galway, as shown on the submitted diploma.",
       },
     ],
   }),
-  component: CertificatePage,
+  component: GalwayDiplomaPage,
 });
 
-function CertificatePage() {
+function GalwayDiplomaPage() {
   return (
     <main className="min-h-screen bg-background px-5 py-10 text-foreground sm:px-8 sm:py-16">
       <div className="mx-auto max-w-5xl">
@@ -27,39 +28,38 @@ function CertificatePage() {
         </a>
         <header className="mb-8 mt-8 border-b border-border pb-6">
           <p className="font-mono text-xs uppercase tracking-wider text-primary">
-            Quantum Computing Certificate
+            University of Galway · December 2026
           </p>
           <h1 className="mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">
-            Professional Certificate in Quantum Computing
+            Professional Diploma in Quantum Computing &amp; Programming
           </h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
-            Heisenberg Institute for AI and Quantum Computing · Issued December 15, 2025 ·
-            Credential ID HI-2025-NT9482
+            NFQ Level 9 · Details shown as printed on the submitted diploma.
           </p>
         </header>
         <a
-          href={certificateImage}
+          href="https://www.universityofgalway.ie/"
           target="_blank"
           rel="noreferrer"
-          aria-label="Open certificate image in full size"
-          className="block overflow-hidden rounded-md border border-border bg-card"
+          aria-label="Open the University of Galway website"
+          className="mx-auto block w-fit overflow-hidden rounded-md border border-border bg-white"
         >
           <img
-            src={certificateImage}
-            alt="Professional Certificate in Quantum Computing awarded to Tamás Németh"
-            className="h-auto w-full"
+            src={diplomaImage}
+            alt="University of Galway Professional Diploma in Quantum Computing and Programming awarded to Tamás Németh"
+            className="h-auto max-h-[85vh] w-auto max-w-full object-contain"
           />
         </a>
         <p className="mt-4 text-sm text-muted-foreground">
-          Issued by{" "}
           <a
-            href="https://heisenberginstitute.com/research/"
+            href="https://www.universityofgalway.ie/"
             target="_blank"
             rel="noreferrer"
             className="text-primary underline underline-offset-4 hover:text-primary/80"
           >
-            Heisenberg Research Labs
+            University of Galway website
           </a>
+          {" · "}Click the diploma to open the University of Galway website.
         </p>
       </div>
     </main>

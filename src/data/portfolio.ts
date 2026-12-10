@@ -107,14 +107,14 @@ export const portfolio = {
       title: "Professional Diploma in Quantum Computing & Programming",
       detail: "University of Galway · December 2026 · NFQ Level 9 (as stated on submitted document; not independently verified)",
       verified: false,
-      href: "/certificate/galway",
+      href: "/certificate",
     },
     {
       title: "Professional Certificate in Quantum Computing",
       detail:
         "Heisenberg Institute for AI and Quantum Computing · Issued Dec 15, 2025 · Credential ID HI-2025-NT9482",
       verified: false,
-      href: "/certificate",
+      href: "/certificate/heisenberg",
     },
     {
       title: "CD0223EN: Monitoring and Observability for Application Developers",
