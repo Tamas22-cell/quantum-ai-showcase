@@ -78,6 +78,10 @@ const challenges = [
   { title: "Amplitude amplification", question: "After one oracle and diffusion iteration, what is the target probability for eight states?", options: ["78.125%","12.5%","50%","100%"], correct: 0, explanation: "The target amplitude becomes 5/(2√8), giving 25/32." },
   { title: "Optimal iterations", question: "For one marked state among eight, how many Grover iterations maximize success in the first amplification peak?", options: ["1","2","4","8"], correct: 1, explanation: "Two iterations give 121/128 ≈ 94.53% success." },
   { title: "Quantum versus classical", question: "What is the asymptotic oracle query complexity of Grover search with one marked item among N?", options: ["O(N)","O(log N)","O(√N)","O(1)"], correct: 2, explanation: "Grover offers a quadratic query-complexity improvement over classical unstructured search." },
+  { title: "Classical search", question: "Two distinct uniformly chosen classical guesses among eight states succeed with what probability?", options: ["12.5%","25%","50%","94.53%"], correct: 1, explanation: "Two guesses cover 2/8 states." },
+  { title: "Measurement uncertainty", question: "After two ideal Grover iterations, is success guaranteed?", options: ["Yes","No, about 94.53%"], correct: 1, explanation: "Unmarked states retain nonzero measurement probability." },
+  { title: "Diffusion operator", question: "How does diffusion transform a real amplitude a?", options: ["−a","2 × mean − a","a²","0"], correct: 1, explanation: "It reflects amplitudes about their mean." },
+  { title: "Overshooting", question: "What is the target probability after a third iteration for eight states?", options: ["100%","94.53%","33.01%","12.5%"], correct: 2, explanation: "The probability is sin²(7 arcsin(1/√8)) = 169/512, about 33.01%." },
 ];
 function GroverChallenges() {
   const [answers,setAnswers]=useState<Record<number,number>>({});
