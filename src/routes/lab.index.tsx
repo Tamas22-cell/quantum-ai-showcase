@@ -105,6 +105,19 @@ function LabDashboard() {
             {group === "core" ? "Core laboratories" : "Research Command Center"}
           </h2>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {group === "core" && (
+              <a href="/lab/grover" className="card-interactive flex min-h-72 flex-col rounded-md border border-border bg-card p-6">
+                <span className="font-mono text-xs text-primary">LAB / 13</span>
+                <svg viewBox="0 0 240 90" className="mt-3 h-24 w-full rounded bg-slate-950" role="img" aria-label="Grover probability amplification preview">
+                  {[0,1,2].map(i => <path key={i} d={`M12 ${15+i*12} H228`} stroke="#64748b" />)}
+                  {[0,1,2,3,4].map(i => <rect key={i} x={24+i*44} y="9" width="24" height="36" rx="4" fill={i===4?"#22d3ee":"#6366f1"} />)}
+                  {[0,1,2,3,4,5,6,7].map(i => <rect key={i} x={15+i*28} y={i===5?50:77} width="17" height={i===5?35:8} rx="2" fill={i===5?"#22d3ee":"#8b5cf6"} />)}
+                </svg>
+                <h2 className="mt-3 text-xl font-semibold">Grover Quantum Circuit Animator</h2>
+                <p className="mt-2 text-sm text-muted-foreground">Interactive three-qubit search and amplitude amplification.</p>
+                <span className="mt-auto pt-4 font-mono text-xs text-primary">Open lab ↗</span>
+              </a>
+            )}
             {LAB_MODULES.filter((m) => m.group === group).map((m) => {
               const available = m.status === "available";
               const body = (
