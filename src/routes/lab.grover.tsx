@@ -7,7 +7,7 @@ export const Route = createFileRoute("/lab/grover")({
 });
 
 function Page() {
-  return <LabShell crumb="Grover Animator"><div className="mb-5 font-mono text-xs text-primary">LAB / 13</div><GroverAnimator /></LabShell>;
+  return <LabShell crumb="Grover Animator"><div className="mb-5 font-mono text-xs text-primary">LAB / 13</div><GroverAnimator /><GroverChallenges /></LabShell>;
 }
 
 function GroverAnimator() {
@@ -69,4 +69,23 @@ function GroverAnimator() {
       <p className="mt-3 text-xs text-muted-foreground">Bars: measurement probabilities. Signed numbers: real amplitudes. The oracle flips the target phase; diffusion reflects amplitudes about their mean.</p>
     </section>
   );
+}
+
+const challenges = [
+  { title: "Find the target", question: "For target |101⟩, which decimal index is marked by the oracle?", options: ["3","5","6","7"], correct: 1, explanation: "Binary 101 equals decimal 5." },
+  { title: "Superposition", question: "After three Hadamard gates, what is the probability of each of the eight states?", options: ["25%","50%","12.5%","100%"], correct: 2, explanation: "All eight amplitudes are 1/√8, so each probability is 1/8." },
+  { title: "Oracle phase flip", question: "What happens to the marked amplitude immediately after the first oracle?", options: ["It doubles","It becomes zero","Its probability doubles","Its sign reverses"], correct: 3, explanation: "The oracle changes the sign, not the measurement probability." },
+  { title: "Amplitude amplification", question: "After one oracle and diffusion iteration, what is the target probability for eight states?", options: ["78.125%","12.5%","50%","100%"], correct: 0, explanation: "The target amplitude becomes 5/(2√8), giving 25/32." },
+  { title: "Optimal iterations", question: "For one marked state among eight, how many Grover iterations maximize success in the first amplification peak?", options: ["1","2","4","8"], correct: 1, explanation: "Two iterations give 121/128 ≈ 94.53% success." },
+  { title: "Quantum versus classical", question: "What is the asymptotic oracle query complexity of Grover search with one marked item among N?", options: ["O(N)","O(log N)","O(√N)","O(1)"], correct: 2, explanation: "Grover offers a quadratic query-complexity improvement over classical unstructured search." },
+];
+function GroverChallenges() {
+  const [answers,setAnswers]=useState<Record<number,number>>({});
+  const score=challenges.filter((c,i)=>answers[i]===c.correct).length;
+  return <section className="mb-6 rounded-2xl border border-cyan-500/30 bg-card p-5">
+    <div className="flex flex-wrap items-center justify-between gap-3"><div><div className="font-mono text-xs text-cyan-300">INTERACTIVE TRAINING</div><h2 className="text-xl font-semibold">Grover Challenge Lab</h2></div><div aria-live="polite" className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 font-mono text-cyan-300">{score} / {challenges.length} correct</div></div>
+    <div className="my-4 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full bg-cyan-400 transition-all" style={{width:100*score/challenges.length+"%"}}/></div>
+    <div className="grid gap-4 md:grid-cols-2">{challenges.map((c,i)=><article key={c.title} className="rounded-xl border border-border bg-background/60 p-4"><div className="font-mono text-xs text-violet-400">CHALLENGE {String(i+1).padStart(2,"0")}</div><h3 className="my-2 font-semibold">{c.title}</h3><p className="mb-3 text-sm text-muted-foreground">{c.question}</p><div className="grid grid-cols-2 gap-2">{c.options.map((o,j)=><button type="button" key={o} aria-pressed={answers[i]===j} onClick={()=>setAnswers(a=>({...a,[i]:j}))} className={"rounded-lg border p-2 text-sm transition-colors "+(answers[i]===j?(j===c.correct?"border-emerald-400 bg-emerald-500/15 text-emerald-300":"border-rose-400 bg-rose-500/15 text-rose-300"):"border-border hover:border-cyan-400")}>{o}</button>)}</div>{answers[i]!==undefined&&<p aria-live="polite" className="mt-3 text-xs text-muted-foreground">{answers[i]===c.correct?"Correct! "+c.explanation:"Not quite. Try again using the animator above."}</p>}</article>)}</div>
+    <button type="button" className="mt-4 rounded-lg border border-border px-4 py-2 hover:border-cyan-400" onClick={()=>setAnswers({})}>Reset challenges</button>
+  </section>;
 }
