@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
 
 const diplomaImage = "/certificates/university-of-galway-quantum-computing.webp";
 
@@ -17,6 +17,8 @@ export const Route = createFileRoute("/certificate")({
 });
 
 function GalwayDiplomaPage() {
+  const pathname = useLocation({ select: (location) => location.pathname });
+  if (pathname.replace(/\/$/, "") !== "/certificate") return <Outlet />;
   return (
     <main className="min-h-screen bg-background px-5 py-10 text-foreground sm:px-8 sm:py-16">
       <div className="mx-auto max-w-5xl">
