@@ -186,6 +186,8 @@ const sectionIds = portfolio.navigation
   .map((n) => n.href.slice(1));
 
 export function PortfolioSite() {
+  const certificateDialog = useRef<HTMLDialogElement>(null);
+  const [certificatePreview, setCertificatePreview] = useState<{src: string; title: string} | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [galleryTopic, setGalleryTopic] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -1454,11 +1456,12 @@ export function PortfolioSite() {
             <SectionHeading
               index="04"
               title="Certifications"
-              copy="Verified certificates from university and professional courses, with links to their official credentials."
+              copy="Certificates from university and professional courses, with document previews and official credential links where available."
             />
             <div className="grid gap-4 md:grid-cols-2">
               {portfolio.certifications.map((item, index) => {
                 const verified = (item as { verified?: boolean }).verified === true;
+                const preview = item.href === "/certificate/heisenberg" ? "/certificates/heisenberg-institute-quantum-computing.webp" : item.href === "/certificate/galway" ? "/certificates/university-of-galway-quantum-computing.webp" : null;
                 return (
                   <div
                     key={index}
@@ -1479,21 +1482,22 @@ export function PortfolioSite() {
                         <span
                           className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${verified ? "border-primary/50 text-primary" : "border-border-strong text-muted-foreground"}`}
                         >
-                          {verified ? "Verified" : "Pending verification"}
+                          {verified ? "Verified" : "Certificate available"}
                         </span>
                       </div>
                       <p className="mt-2 font-mono text-[10px] uppercase leading-5 text-muted-foreground">
-                        {item.detail}
+                        {item.detail.replace(" (as stated on submitted document; not independently verified)", " (as stated on submitted document)")}
                       </p>
                       {"href" in item && item.href ? (
                         <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
                           <a
                             href={item.href}
+                            onClick={preview ? (event) => { event.preventDefault(); setCertificatePreview({src: preview, title: item.title}); certificateDialog.current?.showModal(); } : undefined}
                             target="_blank"
                             rel="noreferrer"
                             className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
                           >
-                            View credential <ArrowUpRight className="size-3" aria-hidden="true" />
+                            {preview ? "View Certificate" : "View credential"} <ArrowUpRight className="size-3" aria-hidden="true" />
                           </a>
                           {"badgeHref" in item && item.badgeHref ? (
                             <a
@@ -1523,6 +1527,14 @@ export function PortfolioSite() {
             </div>
           </div>
         </section>
+
+        <dialog ref={certificateDialog} className="fixed inset-0 m-auto max-h-[92vh] w-[95vw] max-w-6xl overflow-auto rounded-lg border border-border bg-background p-4 text-foreground backdrop:bg-black/80" aria-label="Certificate preview">
+          <div className="sticky top-0 flex items-center justify-between gap-4 bg-background p-2">
+            <h2 className="text-sm font-semibold">{certificatePreview?.title}</h2>
+            <button type="button" aria-label="Close certificate" onClick={() => certificateDialog.current?.close()} className="rounded border border-border p-2"><X className="size-5" /></button>
+          </div>
+          {certificatePreview && <img src={certificatePreview.src} alt={certificatePreview.title} className="mx-auto h-auto max-w-full" />}
+        </dialog>
 
         {/* CONTACT */}
         <section
