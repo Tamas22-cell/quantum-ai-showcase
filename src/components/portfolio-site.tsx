@@ -1482,7 +1482,7 @@ export function PortfolioSite() {
                         <span
                           className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${verified || preview ? "border-primary/50 text-primary" : "border-border-strong text-muted-foreground"}`}
                         >
-                          {verified ? "Verified" : "Certificate"}
+                          {verified ? "Verified" : item.href === "/certificate/galway" ? "Diploma" : "Certificate"}
                         </span>
                       </div>
                       <p className="mt-2 font-mono text-[10px] uppercase leading-5 text-muted-foreground">
@@ -1497,7 +1497,7 @@ export function PortfolioSite() {
                             rel="noreferrer"
                             className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
                           >
-                            {preview ? "View Certificate" : "View credential"} <ArrowUpRight className="size-3" aria-hidden="true" />
+                            {item.href === "/certificate/galway" ? "View Diploma" : preview ? "View Certificate" : "View credential"} <ArrowUpRight className="size-3" aria-hidden="true" />
                           </a>
                           {"badgeHref" in item && item.badgeHref ? (
                             <a
