@@ -1465,24 +1465,24 @@ export function PortfolioSite() {
                 return (
                   <div
                     key={index}
-                    className={`grid min-h-36 grid-cols-[auto_minmax(0,1fr)] gap-5 rounded-md border bg-card p-6 ${verified ? "border-primary/40" : "border-dashed border-border-strong"}`}
+                    className={`grid min-h-36 grid-cols-[auto_minmax(0,1fr)] gap-5 rounded-md border bg-card p-6 ${verified || preview ? "border-primary/40" : "border-dashed border-border-strong"}`}
                   >
                     <span
-                      className={`grid size-9 place-items-center rounded-sm border ${verified ? "border-primary/50 text-primary" : "border-border text-muted-foreground"}`}
+                      className={`grid size-9 place-items-center rounded-sm border ${verified || preview ? "border-primary/50 text-primary" : "border-border text-muted-foreground"}`}
                     >
                       {verified ? (
                         <ShieldCheck className="size-4" aria-hidden="true" />
                       ) : (
-                        <CircleDashed className="size-4" aria-hidden="true" />
+                        <FileText className="size-4" aria-hidden="true" />
                       )}
                     </span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3">
                         <h3 className="font-medium text-muted-foreground">{item.title}</h3>
                         <span
-                          className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${verified ? "border-primary/50 text-primary" : "border-border-strong text-muted-foreground"}`}
+                          className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${verified || preview ? "border-primary/50 text-primary" : "border-border-strong text-muted-foreground"}`}
                         >
-                          {verified ? "Verified" : "Certificate available"}
+                          {verified ? "Verified" : "Certificate"}
                         </span>
                       </div>
                       <p className="mt-2 font-mono text-[10px] uppercase leading-5 text-muted-foreground">
