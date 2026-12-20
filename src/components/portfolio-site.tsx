@@ -1529,6 +1529,16 @@ export function PortfolioSite() {
                               University of Galway – verification information <ArrowUpRight className="size-3" aria-hidden="true" />
                             </a>
                           ) : null}
+                          {"heisenbergVerificationHref" in item && item.heisenbergVerificationHref ? (
+                            <a
+                              href={item.heisenbergVerificationHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                            >
+                              Heisenberg Institute – verification information <ArrowUpRight className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
                           {"badgeHref" in item && item.badgeHref ? (
                             <a
                               href={item.badgeHref}
