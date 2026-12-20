@@ -109,6 +109,7 @@ export const portfolio = {
       verified: false,
       href: "https://www.coursera.org/verify/professional-cert/ODVD4H19PSSY",
       previewHref: "/certificates/ibm-generative-ai-engineering.webp",
+      programHref: "https://www.ibm.com/new/training/invest-in-your-ai-career-with-three-new-ibm-professional-certificates-on-coursera",
     },
     {
       title: "Professional Certificate in Quantum Computing",

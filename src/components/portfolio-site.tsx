@@ -1509,6 +1509,16 @@ export function PortfolioSite() {
                               Verify on Coursera <ArrowUpRight className="size-3" aria-hidden="true" />
                             </a>
                           ) : null}
+                          {"programHref" in item && item.programHref ? (
+                            <a
+                              href={item.programHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                            >
+                              IBM official program <ArrowUpRight className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
                           {"badgeHref" in item && item.badgeHref ? (
                             <a
                               href={item.badgeHref}
