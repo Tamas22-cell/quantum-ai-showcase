@@ -123,7 +123,7 @@ export const portfolio = {
       detail: "University of Galway · December 2026 · NFQ Level 9 (as stated on submitted document; not independently verified)",
       verified: false,
       href: "/certificate/galway",
-      programHref: "https://ictskillnet.ie/courses/professional-diploma-in-quantum-computing-programming/",
+      programHref: "https://www.universityofgalway.ie/",
     },
     {
       title: "CD0223EN: Monitoring and Observability for Application Developers",
