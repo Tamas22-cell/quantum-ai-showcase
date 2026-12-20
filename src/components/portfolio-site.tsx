@@ -1516,7 +1516,17 @@ export function PortfolioSite() {
                               rel="noreferrer"
                               className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
                             >
-                              IBM official program <ArrowUpRight className="size-3" aria-hidden="true" />
+                              {item.href === "/certificate/galway" ? "Programme information (ICT Skillnet)" : "IBM official program"} <ArrowUpRight className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
+                          {"universityHref" in item && item.universityHref ? (
+                            <a
+                              href={item.universityHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                            >
+                              University of Galway – verification information <ArrowUpRight className="size-3" aria-hidden="true" />
                             </a>
                           ) : null}
                           {"badgeHref" in item && item.badgeHref ? (
