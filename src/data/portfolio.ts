@@ -104,6 +104,12 @@ export const portfolio = {
   ],
   certifications: [
     {
+      title: "IBM Generative AI Engineering",
+      detail: "IBM / Coursera · Professional Certificate · 16 courses · Issued May 15, 2026",
+      verified: false,
+      href: "https://www.coursera.org/verify/professional-cert/ODVD4H19PSSY",
+    },
+    {
       title: "Professional Certificate in Quantum Computing",
       detail:
         "Heisenberg Institute for AI and Quantum Computing · Issued Dec 15, 2025 · Credential ID HI-2025-NT9482",
