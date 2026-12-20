@@ -117,6 +117,7 @@ export const portfolio = {
         "Heisenberg Institute for AI and Quantum Computing · Issued Dec 15, 2025 · Credential ID HI-2025-NT9482",
       verified: false,
       href: "/certificate/heisenberg",
+      programHref: "https://heisenberginstitute.com/",
     },
     {
       title: "Professional Diploma in Quantum Computing & Programming",
