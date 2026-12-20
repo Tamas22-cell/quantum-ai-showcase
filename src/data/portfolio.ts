@@ -108,6 +108,7 @@ export const portfolio = {
       detail: "IBM / Coursera · Professional Certificate · 16 courses · Issued May 15, 2026",
       verified: false,
       href: "https://www.coursera.org/verify/professional-cert/ODVD4H19PSSY",
+      previewHref: "/certificates/ibm-generative-ai-engineering.webp",
     },
     {
       title: "Professional Certificate in Quantum Computing",

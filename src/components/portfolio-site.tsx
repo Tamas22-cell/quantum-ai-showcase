@@ -1461,7 +1461,7 @@ export function PortfolioSite() {
             <div className="grid gap-4 md:grid-cols-2">
               {portfolio.certifications.map((item, index) => {
                 const verified = (item as { verified?: boolean }).verified === true;
-                const preview = item.href === "/certificate/heisenberg" ? "/certificates/heisenberg-institute-quantum-computing.webp" : item.href === "/certificate/galway" ? "/certificates/university-of-galway-quantum-computing.webp" : null;
+                const preview = "previewHref" in item ? item.previewHref : item.href === "/certificate/heisenberg" ? "/certificates/heisenberg-institute-quantum-computing.webp" : item.href === "/certificate/galway" ? "/certificates/university-of-galway-quantum-computing.webp" : null;
                 return (
                   <div
                     key={index}
@@ -1499,6 +1499,16 @@ export function PortfolioSite() {
                           >
                             {item.href === "/certificate/galway" ? "View Diploma" : preview ? "View Certificate" : "View credential"} <ArrowUpRight className="size-3" aria-hidden="true" />
                           </a>
+                          {"previewHref" in item && item.previewHref ? (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                            >
+                              Verify on Coursera <ArrowUpRight className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
                           {"badgeHref" in item && item.badgeHref ? (
                             <a
                               href={item.badgeHref}
