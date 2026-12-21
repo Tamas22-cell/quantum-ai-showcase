@@ -19,12 +19,14 @@ export const portfolio = {
   intro:
     "Exploring intelligent agents, computational finance, and quantum algorithms at the boundary between research and practical systems.",
   navigation: [
+    { label: "Publications", href: "#publications" },
     { label: "About", href: "#about" },
     { label: "Projects", href: "#projects" },
     { label: "Research", href: "#research" },
     { label: "AI Lab", href: "/lab/ai" },
     { label: "Quantum Lab", href: "#quantum-lab" },
     { label: "Crypto Intelligence", href: "/lab/crypto-intelligence" },
+    { label: "Geopolitics Intelligence", href: "/lab/geopolitics-intelligence" },
     { label: "Credentials", href: "#certifications" },
     { label: "Contact", href: "#contact" },
   ],
@@ -101,6 +103,54 @@ export const portfolio = {
     },
   ],
   certifications: [
+    {
+      title: "IBM Generative AI Engineering",
+      detail: "IBM / Coursera · Professional Certificate · 16 courses · Issued May 15, 2026",
+      verified: false,
+      href: "https://www.coursera.org/verify/professional-cert/ODVD4H19PSSY",
+      previewHref: "/certificates/ibm-generative-ai-engineering.webp",
+      programHref: "https://www.ibm.com/new/training/invest-in-your-ai-career-with-three-new-ibm-professional-certificates-on-coursera",
+    },
+    {
+      title: "Professional Certificate in Quantum Computing",
+      detail:
+        "Heisenberg Institute for AI and Quantum Computing · Issued Dec 15, 2025 · Credential ID HI-2025-NT9482",
+      verified: false,
+      href: "/certificate/heisenberg",
+      programHref: "https://heisenberginstitute.com/",
+    },
+    {
+      title: "Professional Diploma in Quantum Computing & Programming",
+      detail: "University of Galway · December 2026 · NFQ Level 9 (as stated on submitted document; not independently verified)",
+      verified: false,
+      href: "/certificate/galway",
+      programHref: "https://www.universityofgalway.ie/",
+    },
+    {
+      title: "CD0223EN: Monitoring and Observability for Application Developers",
+      detail:
+        "IBM / edX · Verified Certificate · Issued Nov 14, 2026 · Credential ID 9acadc313fe9437e8894d3426e79869e",
+      verified: true,
+      href: "https://courses.edx.org/certificates/9acadc313fe9437e8894d3426e79869e",
+      badgeHref: "https://www.credly.com/badges/889781a1-60e3-4056-9161-f64758b21525/public_url",
+    },
+    {
+      title: "CC0201EN: Introduction to Containers, Kubernetes and OpenShift",
+      detail:
+        "IBM / edX · Verified Certificate · Issued Nov 7, 2026 · Credential ID cf70804afad7400d93bee02ab9531519",
+      verified: true,
+      href: "https://courses.edx.org/certificates/cf70804afad7400d93bee02ab9531519",
+      badgeHref: "https://www.credly.com/badges/25baac33-1491-4ec3-ae09-7164065fc1cf/public_url",
+      pdfHref: "/certificates/ibm-cc0201en-certificate.pdf",
+    },
+    {
+      title: "AI0224EN: RAG: Vector Databases and Retrievers",
+      detail:
+        "IBM / edX · Verified Certificate · Issued Nov 5, 2026 · Credential ID e774cb7b718f4117b64c0c63cf49dc43",
+      verified: true,
+      href: "https://courses.edx.org/certificates/e774cb7b718f4117b64c0c63cf49dc43",
+      badgeHref: "https://www.credly.com/badges/d051769e-0d2a-485f-b148-a6a8ae030470/public_url",
+    },
     {
       title: "CS109xb: Introduction to Neural Networks and Deep Learning with Python",
       detail:

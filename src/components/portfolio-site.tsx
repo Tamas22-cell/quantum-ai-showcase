@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowDown,
@@ -186,6 +186,8 @@ const sectionIds = portfolio.navigation
   .map((n) => n.href.slice(1));
 
 export function PortfolioSite() {
+  const certificateDialog = useRef<HTMLDialogElement>(null);
+  const [certificatePreview, setCertificatePreview] = useState<{src: string; title: string} | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [galleryTopic, setGalleryTopic] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -309,7 +311,7 @@ export function PortfolioSite() {
               to="/account"
               className="rounded-sm px-3 py-2 font-mono text-[11px] uppercase tracking-wider text-cyan-400 hover:text-cyan-200"
             >
-              Belépés / Regisztráció
+              Sign in / Sign up
             </Link>
           </nav>
           <Button
@@ -689,6 +691,10 @@ export function PortfolioSite() {
         </section>
 
         {/* New original GitHub-uploaded artwork above About. */}
+        <QuantumResearchDemo />
+        <AIEngineeringDemo />
+        <FinancialIntelligenceDemo />
+
         <section className="border-b border-border px-5 py-14 sm:px-8 lg:py-20" aria-label="Research artwork">
           <div className="mx-auto max-w-7xl">
             <div className="mb-6">
@@ -703,6 +709,7 @@ export function PortfolioSite() {
                 <figure key={item.src} className="overflow-hidden rounded-2xl border border-fuchsia-400/35 bg-[#060b20] p-1 shadow-[0_0_40px_rgba(139,92,246,.12)] sm:p-2">
                   <div className="relative">
                     <img src={item.src} alt={item.alt} loading="lazy" className="block h-auto w-full object-contain" />
+                    <GalleryMotion variant={item.topics[0] === "AI Intelligence" ? 0 : 1} />
                     <div className="absolute inset-x-0 bottom-0 grid h-[34%] grid-cols-3">
                       {item.topics.map((topic)=>(
                         <button key={topic} type="button" onClick={()=>setGalleryTopic(topic)} aria-label={`Learn more about ${topic}`} title={`Learn more: ${topic}`} className="cursor-pointer rounded-md bg-transparent transition-colors hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-cyan-300" />
@@ -745,6 +752,8 @@ export function PortfolioSite() {
             </section>
           </div>
         )}
+
+
 
         {/* ABOUT + capability map */}
         <section id="about" className="border-b border-border px-5 py-24 sm:px-8 lg:py-32">
@@ -911,6 +920,53 @@ export function PortfolioSite() {
         <QuantumProjectsShowcase />
         <AIProjectsShowcase />
 
+        <section id="publications" aria-labelledby="book-title" className="border-b border-border px-5 py-10 sm:px-8">
+          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
+          <div className="grid gap-6 rounded-xl border border-primary/30 bg-card p-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center">
+            <img src="/qiskit-book-cover.svg" alt="Qiskit Engineering — Developer Preview Edition book cover" width={480} height={679} className="mx-auto h-auto w-full max-w-48 rounded-md" />
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">Publications</p>
+              <h2 id="book-title" className="mt-3 text-3xl font-semibold tracking-tight">Qiskit Engineering</h2>
+              <p className="mt-2 text-muted-foreground">Developer Preview Edition · 50 pages · 23 code listings</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">From quantum fundamentals to hybrid AI and financial optimization.</p>
+              <Button asChild variant="signal" className="mt-5">
+                <a href="https://qiskit-engineering-reader.onrender.com/read/1" target="_blank" rel="noopener noreferrer">Read the Book <ArrowUpRight aria-hidden="true" /></a>
+              </Button>
+              <p className="mt-2 text-xs text-muted-foreground">Registration or sign-in required.</p>
+            </div>
+          </div>
+          <div className="grid gap-6 rounded-xl border border-primary/30 bg-card p-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center">
+            <img src="/1be65fc1-baeb-4cfa-b84b-b0ded21742a3.png" alt="AI Engineering and Machine Learning book cover" width={480} height={679} className="mx-auto h-auto w-full max-w-48 rounded-md" />
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">Publications</p>
+              <h2 id="ai-book-title" className="mt-3 text-3xl font-semibold tracking-tight">AI Engineering &amp; Machine Learning</h2>
+              <p className="mt-2 text-muted-foreground">Independent Learning Edition · 55 pages · 48 lessons</p>
+              <p className="mt-2 text-sm font-medium">Compiled by Tamás Németh with AI assistance</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">From neural networks to autonomous AI agents.</p>
+              <Button asChild variant="signal" className="mt-5">
+                <a href="https://qiskit-engineering-reader.onrender.com/ai/read/1" target="_blank" rel="noopener noreferrer">Read the Book <ArrowUpRight aria-hidden="true" /></a>
+              </Button>
+              <p className="mt-2 text-xs text-muted-foreground">Registration or sign-in required.</p>
+            </div>
+          </div>
+          <div className="grid gap-6 rounded-xl border border-primary/30 bg-card p-6 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center">
+            <a href="https://qiskit-engineering-reader.onrender.com/circuits/register" target="_blank" rel="noopener noreferrer" aria-label="Register for Qiskit Quantum Circuits">
+              <img src="/qiskit-quantum-circuits-cover.svg" alt="Qiskit Quantum Circuits — From Beginner to Advanced book cover; click to register" width={480} height={679} className="mx-auto h-auto w-full max-w-48 rounded-md transition-transform hover:scale-[1.02]" />
+            </a>
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-wider text-primary">Publications</p>
+              <h2 id="circuits-book-title" className="mt-3 text-3xl font-semibold tracking-tight">Qiskit Quantum Circuits</h2>
+              <p className="mt-2 text-muted-foreground">From Beginner to Advanced · 90 pages · English</p>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">A practical guide to building and understanding quantum circuits with Qiskit.</p>
+              <Button asChild variant="signal" className="mt-5">
+                <a href="https://qiskit-engineering-reader.onrender.com/circuits/register" target="_blank" rel="noopener noreferrer">Register / enter the book <ArrowUpRight aria-hidden="true" /></a>
+              </Button>
+              <p className="mt-2 text-xs text-muted-foreground">Click the cover or button to create a Circuits account.</p>
+            </div>
+          </div>
+          </div>
+        </section>
+
         {/* PROJECTS */}
         <section id="projects" className="bg-surface px-5 py-24 sm:px-8 lg:py-32">
           <div className="mx-auto max-w-7xl">
@@ -921,13 +977,26 @@ export function PortfolioSite() {
             />
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               <article className="card-interactive group relative flex min-h-[26rem] flex-col rounded-md border border-cyan-500/50 bg-card p-6 sm:p-8">
-                <span className="font-mono text-xs text-primary">WEB3 / LIVE</span>
+                <span className="font-mono text-xs text-primary">WEB3 / EXPERIMENTAL</span>
                 <h3 className="mt-12 text-2xl font-semibold tracking-tight">Web3 Market Terminal</h3>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">BTC, ETH és SOL élő piaci grafikonok, gyertyák, RSI, MACD, Bollinger-szalagok és forgalom.</p>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">Experimental BTC, ETH and SOL charts with candles, RSI, MACD, Bollinger Bands and volume. Market data depends on Kraken public API availability.</p>
                 <div className="mt-auto pt-8">
                   <Link to="/web3-terminal" className={`inline-flex min-h-10 items-center gap-2 rounded-sm border border-primary/40 bg-signal-soft px-4 py-2 font-mono text-xs uppercase text-primary hover:border-primary hover:bg-primary hover:text-primary-foreground ${focusRing}`}>
-                    <ArrowUpRight className="size-4" aria-hidden="true" /> Grafikon megnyitása
+                    <ArrowUpRight className="size-4" aria-hidden="true" /> Open terminal
                   </Link>
+                </div>
+              </article>
+
+              <article className="card-interactive group relative flex min-h-[26rem] flex-col rounded-md border border-primary/50 bg-card p-6 sm:p-8">
+                <Cpu className="size-9 text-primary" aria-hidden="true" />
+                <span className="mt-5 font-mono text-xs text-primary">HPC / RESEARCH RELEASE CANDIDATE</span>
+                <h3 className="mt-4 text-2xl font-semibold tracking-tight">Hybrid Quantum–AI HPC Platform</h3>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                  Cloud CPU and Qiskit simulation workloads, Redis job orchestration, PostgreSQL benchmark history, CSV/JSON reports and dependency status. Local CUDA experiments are separate; physical QPU and cloud GPU validation remain open.
+                </p>
+                <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                  <a href="https://hybrid-quantum-ai-hpc-platform.vercel.app" target="_blank" rel="noopener noreferrer" className="rounded-sm border border-primary/40 px-3 py-2 font-mono text-xs text-primary">Open dashboard (authenticated)</a>
+                  <a href="https://github.com/Tamas22-cell/hybrid-quantum-ai-hpc-platform" target="_blank" rel="noopener noreferrer" className="rounded-sm border border-border px-3 py-2 font-mono text-xs">GitHub source</a>
                 </div>
               </article>
 
@@ -1387,46 +1456,89 @@ export function PortfolioSite() {
             <SectionHeading
               index="04"
               title="Certifications"
-              copy="Verified certificates from university and professional courses, with links to their official credentials."
+              copy="Certificates from university and professional courses, with document previews and official credential links where available."
             />
             <div className="grid gap-4 md:grid-cols-2">
               {portfolio.certifications.map((item, index) => {
                 const verified = (item as { verified?: boolean }).verified === true;
+                const preview = "previewHref" in item ? item.previewHref : item.href === "/certificate/heisenberg" ? "/certificates/heisenberg-institute-quantum-computing.webp" : item.href === "/certificate/galway" ? "/certificates/university-of-galway-quantum-computing.webp" : null;
                 return (
                   <div
                     key={index}
-                    className={`grid min-h-36 grid-cols-[auto_minmax(0,1fr)] gap-5 rounded-md border bg-card p-6 ${verified ? "border-primary/40" : "border-dashed border-border-strong"}`}
+                    className={`grid min-h-36 grid-cols-[auto_minmax(0,1fr)] gap-5 rounded-md border bg-card p-6 ${verified || preview ? "border-primary/40" : "border-dashed border-border-strong"}`}
                   >
                     <span
-                      className={`grid size-9 place-items-center rounded-sm border ${verified ? "border-primary/50 text-primary" : "border-border text-muted-foreground"}`}
+                      className={`grid size-9 place-items-center rounded-sm border ${verified || preview ? "border-primary/50 text-primary" : "border-border text-muted-foreground"}`}
                     >
                       {verified ? (
                         <ShieldCheck className="size-4" aria-hidden="true" />
                       ) : (
-                        <CircleDashed className="size-4" aria-hidden="true" />
+                        <FileText className="size-4" aria-hidden="true" />
                       )}
                     </span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3">
                         <h3 className="font-medium text-muted-foreground">{item.title}</h3>
                         <span
-                          className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${verified ? "border-primary/50 text-primary" : "border-border-strong text-muted-foreground"}`}
+                          className={`rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase ${verified || preview ? "border-primary/50 text-primary" : "border-border-strong text-muted-foreground"}`}
                         >
-                          {verified ? "Verified" : "Pending verification"}
+                          {verified ? "Verified" : item.href === "/certificate/galway" ? "Diploma" : "Certificate"}
                         </span>
                       </div>
                       <p className="mt-2 font-mono text-[10px] uppercase leading-5 text-muted-foreground">
-                        {item.detail}
+                        {item.detail.replace(" (as stated on submitted document; not independently verified)", " (as stated on submitted document)")}
                       </p>
                       {"href" in item && item.href ? (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
-                        >
-                          View credential <ArrowUpRight className="size-3" aria-hidden="true" />
-                        </a>
+                        <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                          <a
+                            href={item.href}
+                            onClick={preview ? (event) => { event.preventDefault(); setCertificatePreview({src: preview, title: item.title}); certificateDialog.current?.showModal(); } : undefined}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                          >
+                            {item.href === "/certificate/galway" ? "View Diploma" : preview ? "View Certificate" : "View credential"} <ArrowUpRight className="size-3" aria-hidden="true" />
+                          </a>
+                          {"previewHref" in item && item.previewHref ? (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                            >
+                              Verify on Coursera <ArrowUpRight className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
+                          {"programHref" in item && item.programHref ? (
+                            <a
+                              href={item.programHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                            >
+                              {item.href === "/certificate/heisenberg" ? "Heisenberg Institute website" : item.href === "/certificate/galway" ? "University of Galway website" : "IBM official program"} <ArrowUpRight className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
+                          {"badgeHref" in item && item.badgeHref ? (
+                            <a
+                              href={item.badgeHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                            >
+                              View Credly badge <ArrowUpRight className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
+                          {"pdfHref" in item && item.pdfHref ? (
+                            <a
+                              href={item.pdfHref}
+                              download
+                              className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase text-primary hover:underline ${focusRing}`}
+                            >
+                              Download PDF <ArrowDown className="size-3" aria-hidden="true" />
+                            </a>
+                          ) : null}
+                        </div>
                       ) : null}
                     </div>
                   </div>
@@ -1435,6 +1547,14 @@ export function PortfolioSite() {
             </div>
           </div>
         </section>
+
+        <dialog ref={certificateDialog} className="fixed inset-0 m-auto max-h-[92vh] w-[95vw] max-w-6xl overflow-auto rounded-lg border border-border bg-background p-4 text-foreground backdrop:bg-black/80" aria-label="Certificate preview">
+          <div className="sticky top-0 flex items-center justify-between gap-4 bg-background p-2">
+            <h2 className="text-sm font-semibold">{certificatePreview?.title}</h2>
+            <button type="button" aria-label="Close certificate" onClick={() => certificateDialog.current?.close()} className="rounded border border-border p-2"><X className="size-5" /></button>
+          </div>
+          {certificatePreview && <img src={certificatePreview.src} alt={certificatePreview.title} className="mx-auto h-auto max-w-full" />}
+        </dialog>
 
         {/* CONTACT */}
         <section
@@ -1492,11 +1612,200 @@ export function PortfolioSite() {
         <div className="mx-auto flex max-w-7xl flex-col gap-3 font-mono text-[10px] uppercase text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 {portfolio.name} · Quantum AI Lab</span>
           <span className="flex items-center gap-2">
-            <Check className="size-3 text-primary" aria-hidden="true" /> Portfolio content awaiting
-            final verification
+            <Check className="size-3 text-primary" aria-hidden="true" /> Independent research projects and live data
           </span>
         </div>
       </footer>
     </div>
   );
+}
+
+
+function GalleryMotion({ variant }: { variant: number }) {
+  const [active, setActive] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { threshold: 0.1 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" style={{mixBlendMode:"screen"}}>
+      <style>{`
+        @keyframes gallery-pulse { 0%,100% {opacity:.21;transform:scale(.85)} 50% {opacity:1;transform:scale(1.12)} }
+        @keyframes gallery-orbit { from {transform:rotate(0deg)} to {transform:rotate(360deg)} }
+        @keyframes gallery-scan { 0% {transform:translateX(-100%);opacity:0} 25%,75% {opacity:.9625} 100% {transform:translateX(100%);opacity:0} }
+        @keyframes gallery-particle { 0% {transform:translate(0,0);opacity:0} 20% {opacity:1} 80% {opacity:.85} 100% {transform:translate(55px,-65px);opacity:0} }
+        @keyframes gallery-ring-pulse { 0%,100% {transform:scale(.88);opacity:.65} 50% {transform:scale(1.12);opacity:1} }
+        @media (prefers-reduced-motion: reduce) { .gallery-motion-layer {display:none!important} }
+      `}</style>
+      <div className="gallery-motion-layer absolute inset-0" style={{visibility:active?"visible":"hidden"}}>
+        {[0,1,2].map((column) => (
+          <div key={column} className="absolute overflow-hidden" style={{left:`${4+column*31}%`,width:"29%",top:"12%",height:"40%"}}>
+            <div className="absolute inset-0" style={{background:`radial-gradient(ellipse at 50% 50%, ${["#22d3ee","#a855f7","#facc15"][column]}60, transparent 70%)`,animation:"gallery-pulse 5s ease-in-out infinite",animationDelay:`${column*-1.3}s`,animationPlayState:active?"running":"paused"}} />
+            {Array.from({length:6},(_,p) => <span key={p} className="absolute rounded-full" style={{left:`${8+(p*17)%82}%`,top:`${25+(p*23)%65}%`,width:p%2===0?4:3,height:p%2===0?4:3,background:"#ecfeff",boxShadow:"0 0 7px 2px #22d3ee",animation:"gallery-particle 4s ease-in-out infinite",animationDelay:`${-p*.67-column*.4}s`,animationPlayState:active?"running":"paused"}} />)}
+            {column===1 && variant===0 && <div className="absolute inset-[18%] rounded-full" style={{border:"2px solid #a855f7",boxShadow:"0 0 12px #a855f7,inset 0 0 8px #22d3ee",animation:"gallery-ring-pulse 3s ease-in-out infinite",animationPlayState:active?"running":"paused"}} />}
+            {column===1 && variant===0 ? <div className="absolute inset-[10%] rounded-full" style={{border:"3px solid transparent",filter:"drop-shadow(0 0 7px #a855f7)",borderTopColor:"#c084fc",borderBottomColor:"#22d3ee",animation:"gallery-orbit 5s linear infinite",animationPlayState:active?"running":"paused"}} /> : <div className="absolute inset-0" style={{background:"linear-gradient(110deg,transparent 30%,#22d3ee55 43%,#ecfeffcc 50%,#a855f755 57%,transparent 70%)",animation:"gallery-scan 4.5s linear infinite",animationDelay:`${column*-2}s`,animationPlayState:active?"running":"paused"}} />}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+
+function QuantumResearchDemo() {
+  const [mode, setMode] = useState("bell");
+  const [shots, setShots] = useState(1024);
+  const [counts, setCounts] = useState<number[] | null>(null);
+  const [running, setRunning] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (timer.current !== null) clearTimeout(timer.current); }, []);
+  function run() {
+    setRunning(true); setCounts(null);
+    timer.current = setTimeout(() => {
+      const result = [0,0,0,0];
+      for (let i=0;i<shots;i++) {
+        const outcome = mode === "bell" ? (Math.random()<.5?0:3) : Math.floor(Math.random()*4);
+        result[outcome]++;
+      }
+      setCounts(result); setRunning(false);
+    }, 1000);
+  }
+  return (
+    <section aria-label="Live quantum research demo" className="border-b border-border px-5 py-14 sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-6xl">
+        <p className="text-xs font-semibold uppercase tracking-[.25em] text-cyan-400">Interactive research • Browser simulation</p>
+        <h2 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">Live Quantum Research Demo</h2>
+        <p className="mt-3 text-sm text-muted-foreground">Explore two-qubit measurement statistics using an ideal circuit probability model. No quantum hardware is connected.</p>
+        <div className="mt-7 rounded-2xl border border-cyan-400/40 bg-[#080f25] p-5 text-slate-100 shadow-[0_0_35px_rgba(34,211,238,.15)] sm:p-8">
+          <div className="flex flex-wrap items-end gap-4">
+            <label className="grid gap-2 text-xs text-cyan-200">Circuit<select disabled={running} value={mode} onChange={e=>{setMode(e.target.value);setCounts(null)}} className="rounded-lg border border-cyan-400/40 bg-slate-900 p-2 text-white"><option value="bell">Bell state (H + CNOT)</option><option value="uniform">Superposition (H + H)</option></select></label>
+            <label className="grid gap-2 text-xs text-cyan-200">Shots<select disabled={running} value={shots} onChange={e=>{setShots(Number(e.target.value));setCounts(null)}} className="rounded-lg border border-cyan-400/40 bg-slate-900 p-2 text-white">{[128,512,1024,4096].map(n=><option key={n}>{n}</option>)}</select></label>
+            <button type="button" disabled={running} onClick={run} className="rounded-lg bg-cyan-300 px-5 py-2 font-semibold text-slate-950 shadow-[0_0_18px_rgba(34,211,238,.5)] disabled:opacity-50">{running?"Measuring…":"Run Simulation"}</button>
+          </div>
+          <div className="mt-7 grid gap-6 lg:grid-cols-2">
+            <div className="rounded-xl border border-violet-400/30 bg-slate-950/60 p-4">
+              <p className="text-xs uppercase tracking-widest text-violet-300">Quantum circuit</p>
+              <svg viewBox="0 0 340 145" className="mt-4 w-full" role="img" aria-label={mode==="bell"?"Hadamard and controlled NOT circuit":"Two Hadamard gates"}>
+                <g stroke="#67e8f9" strokeWidth="2"><path d="M45 45 H315 M45 105 H315"/>{mode==="bell"&&<path d="M185 45 V105"/>}</g>
+                <g fill="#c4b5fd" fontSize="13"><text x="4" y="49">q0 |0⟩</text><text x="4" y="109">q1 |0⟩</text></g>
+                <g fill="#312e81" stroke="#a78bfa" strokeWidth="2"><rect x="90" y="28" width="34" height="34" rx="5"/>{mode==="uniform"?<rect x="90" y="88" width="34" height="34" rx="5"/>:<><circle cx="185" cy="45" r="5" fill="#67e8f9"/><circle cx="185" cy="105" r="13"/><path d="M172 105 H198 M185 92 V118" stroke="#67e8f9"/></>}</g>
+                <g fill="white" textAnchor="middle" fontSize="15"><text x="107" y="50">H</text>{mode==="uniform"&&<text x="107" y="110">H</text>}</g>
+                {[45,105].map(y=><g key={y}><rect x="260" y={y-15} width="32" height="30" rx="5" fill="#164e63" stroke="#67e8f9"/><text x="276" y={y+5} fill="white" textAnchor="middle">M</text>{running&&<circle cy={y} r="4" fill="#fff"><animate attributeName="cx" from="45" to="315" dur="0.8s" repeatCount="indefinite"/></circle>}</g>)}
+              </svg>
+              <p className="text-xs text-slate-400">{mode==="bell"?"Ideal Bell state: (|00⟩ + |11⟩) / √2":"Ideal independent superposition: all four outcomes equally likely."}</p>
+            </div>
+            <div className="rounded-xl border border-cyan-400/30 bg-slate-950/60 p-4" aria-live="polite">
+              <p className="text-xs uppercase tracking-widest text-cyan-300">Measurement results</p>
+              <div className="mt-5 grid gap-3">{["00","01","10","11"].map((label,i)=><div key={label} className="grid grid-cols-[28px_1fr_76px] items-center gap-2 text-xs"><span>{label}</span><div className="h-4 overflow-hidden rounded bg-slate-800"><div className="h-full rounded bg-gradient-to-r from-violet-500 to-cyan-300 transition-all duration-700" style={{width:counts?String(counts[i]/shots*100)+"%":"0%"}}/></div><span className="text-right tabular-nums">{counts?counts[i]+" / "+(counts[i]/shots*100).toFixed(1)+"%":"—"}</span></div>)}</div>
+              <p className="mt-4 text-xs text-slate-400">{running?"Sampling ideal probabilities…":counts?shots+" simulated measurements completed.":"Run the simulation to generate a new sample."}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AIEngineeringDemo() {
+  const [mode,setMode]=useState("rag");
+  const [step,setStep]=useState(-1);
+  const [running,setRunning]=useState(false);
+  const timer=useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(()=>()=>{if(timer.current!==null)clearTimeout(timer.current)},[]);
+  const rag=mode==="rag";
+  const stages=rag?["Query","Retrieve","Rank","Generate","Validate"]:["Task","Plan","Tool call","Observe","Respond"];
+  const details=rag?["How does a Bell circuit work?","Local reference: H gate and CNOT","Select relevant circuit facts","H creates superposition; CNOT correlates the qubits.","Check answer against local reference."]:["Summarize a research task","Select a calculation tool","Calculate 4096 × 0.25","Expected count: 1024 per outcome","Return the calculated result."];
+  function run(){
+    setRunning(true);setStep(0);
+    let i=0;
+    function next(){i++;if(i===5){setRunning(false);return;}setStep(i);timer.current=setTimeout(next,650);}
+    timer.current=setTimeout(next,650);
+  }
+  return <section aria-label="Live AI engineering demo" className="border-b border-border px-5 py-14 sm:px-8 lg:py-20">
+    <div className="mx-auto max-w-6xl">
+      <p className="text-xs font-semibold uppercase tracking-[.25em] text-violet-400">Interactive engineering • Workflow simulation</p>
+      <h2 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">Live AI Engineering Demo</h2>
+      <p className="mt-3 text-sm text-muted-foreground">Explore RAG and agentic tool orchestration with illustrative local workflows. No external LLM or API is called.</p>
+      <div className="mt-7 rounded-2xl border border-violet-400/40 bg-[#080f25] p-5 text-slate-100 shadow-[0_0_35px_rgba(168,85,247,.18)] sm:p-8">
+        <div className="flex flex-wrap items-end gap-4">
+          <label className="grid gap-2 text-xs text-violet-200">Workflow<select value={mode} disabled={running} onChange={e=>{setMode(e.target.value);setStep(-1)}} className="rounded-lg border border-violet-400/40 bg-slate-900 p-2 text-white"><option value="rag">RAG Pipeline</option><option value="agent">AI Agent / Tool Calling</option></select></label>
+          <button type="button" disabled={running} onClick={run} className="rounded-lg bg-violet-300 px-5 py-2 font-semibold text-slate-950 shadow-[0_0_18px_rgba(168,85,247,.5)] disabled:opacity-50">{running?"Processing…":"Run AI Workflow"}</button>
+        </div>
+        <div className="mt-7 grid gap-3 sm:grid-cols-5">{stages.map((s,i)=><div key={s} className={"rounded-xl border p-4 transition-all duration-500 "+(i<=step?"border-cyan-300 bg-cyan-950/60 shadow-[0_0_18px_rgba(34,211,238,.25)]":"border-violet-400/25 bg-slate-950/60")}><p className="text-xs text-violet-300">0{i+1} / {i<step||(!running&&i===step)?"DONE":i===step?"ACTIVE":"WAIT"}</p><p className="mt-2 font-semibold">{s}</p><div className="mt-3 h-1 rounded bg-slate-800"><div className="h-full rounded bg-gradient-to-r from-violet-500 to-cyan-300 transition-all duration-500" style={{width:i<=step?"100%":"0%"}}/></div></div>)}</div>
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          <div className="rounded-xl border border-violet-400/30 bg-slate-950/60 p-4" aria-live="polite"><p className="text-xs uppercase tracking-widest text-violet-300">Execution trace</p><div className="mt-4 grid gap-2 font-mono text-xs">{step<0?<p className="text-slate-400">Run a workflow to inspect its stages.</p>:details.slice(0,step+1).map((d,i)=><p key={i} className="text-cyan-200">[{stages[i]}] {d}</p>)}</div></div>
+          <div className="rounded-xl border border-cyan-400/30 bg-slate-950/60 p-4"><p className="text-xs uppercase tracking-widest text-cyan-300">Workflow output</p><p className="mt-4 text-sm">{step===4&&!running?(rag?"A Bell circuit applies H to the first qubit and CNOT to entangle the pair. Ideal measurements yield 00 or 11.":"4096 × 25% = "+(4096*.25)+" expected measurements per outcome."):running?"Executing illustrative pipeline…":"Awaiting execution."}</p><p className="mt-4 text-xs text-slate-400">Local demonstration • scripted stages, not live model inference</p></div>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
+function FinancialIntelligenceDemo() {
+  const [risk,setRisk]=useState(50);
+  const [objective,setObjective]=useState("balanced");
+  const [capital,setCapital]=useState(10000);
+  const [years,setYears]=useState(5);
+  const [result,setResult]=useState<{weights:number[];ret:number;vol:number;sharpe:number}|null>(null);
+  const assets=["Equities","Bonds","Crypto"];
+  const returns=[.09,.035,.16];
+  const cov=[[.0324,.0018,.0495],[.0018,.0036,.00165],[.0495,.00165,.3025]];
+  function metrics(w:number[]){
+    const ret=w.reduce((s,x,i)=>s+x*returns[i],0);
+    const vol=Math.sqrt(w.reduce((s,x,i)=>s+w.reduce((t,y,j)=>t+x*y*cov[i][j],0),0));
+    return {weights:w,ret,vol,sharpe:(ret-.02)/vol};
+  }
+  function optimize(){
+    let best=metrics([0,1,0]),score=-Infinity;
+    for(let i=0;i<=100;i+=2)for(let j=0;j<=100-i;j+=2){
+      const m=metrics([i/100,j/100,(100-i-j)/100]);
+      const value=objective==="sharpe"?m.sharpe:objective==="minimum"?-m.vol:m.ret-(.2+(100-risk)/100*12)*m.vol*m.vol/2;
+      if(value>score){score=value;best=m;}
+    }
+    setResult(best);
+  }
+  const baseline=metrics([.4,.4,.2]);
+  const current=result??baseline;
+  const colors=["#22d3ee","#a78bfa","#fbbf24"];
+  const money=(n:number)=>"$"+Math.round(n).toLocaleString("en-US");
+  const maxValue=capital*Math.pow(1+Math.max(current.ret,baseline.ret),years)*1.05;
+  const curve=(ret:number)=>Array.from({length:years+1},(_,i)=>[40+280*i/years,145-120*(capital*Math.pow(1+ret,i)-capital)/(maxValue-capital)].join(",")).join(" ");
+  const pie=current.weights.map((w,i)=>colors[i]+" "+(current.weights.slice(0,i).reduce((a,b)=>a+b,0)*100)+"% "+(current.weights.slice(0,i+1).reduce((a,b)=>a+b,0)*100)+"%").join(",");
+  return <section aria-label="Financial intelligence demo" className="border-b border-border px-5 py-14 sm:px-8 lg:py-20">
+    <div className="mx-auto max-w-6xl">
+      <p className="text-xs font-semibold uppercase tracking-[.25em] text-amber-400">Interactive research • Quantitative finance</p>
+      <h2 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">Live Financial Intelligence Demo</h2>
+      <p className="mt-3 text-sm text-muted-foreground">Explore long-only mean-variance portfolio optimization using hypothetical annual returns and covariance. Educational model, not live market data or investment advice.</p>
+      <div className="mt-7 rounded-2xl border border-amber-400/40 bg-[#080f25] p-5 text-slate-100 shadow-[0_0_35px_rgba(251,191,36,.15)] sm:p-8">
+        <div className="flex flex-wrap items-end gap-5">
+          <label className="grid gap-2 text-xs text-amber-200">Strategy<select value={objective} onChange={e=>{setObjective(e.target.value);setResult(null)}} className="rounded-lg border border-amber-400/40 bg-slate-900 p-2 text-white"><option value="balanced">Risk / Return</option><option value="sharpe">Maximum Sharpe</option><option value="minimum">Minimum Volatility</option></select></label>
+          <label className="grid gap-2 text-xs text-amber-200">Capital (USD)<select value={capital} onChange={e=>setCapital(Number(e.target.value))} className="rounded-lg border border-amber-400/40 bg-slate-900 p-2 text-white">{[1000,5000,10000,50000,100000].map(n=><option key={n} value={n}>{money(n)}</option>)}</select></label>
+          <label className="grid gap-2 text-xs text-amber-200">Horizon<select value={years} onChange={e=>setYears(Number(e.target.value))} className="rounded-lg border border-amber-400/40 bg-slate-900 p-2 text-white">{[1,3,5,10,20].map(n=><option key={n} value={n}>{n} years</option>)}</select></label>
+          <label className="grid min-w-48 flex-1 gap-2 text-xs text-amber-200">Risk tolerance: {objective==="balanced"?risk+"/100":"Not used for this strategy"}<input type="range" disabled={objective!=="balanced"} min="0" max="100" step="5" value={risk} onChange={e=>{setRisk(Number(e.target.value));setResult(null)}} className="w-full accent-amber-400"/><span className="flex justify-between text-slate-400"><span>Conservative</span><span>Aggressive</span></span></label>
+          <button type="button" onClick={optimize} className="rounded-lg bg-amber-300 px-5 py-2 font-semibold text-slate-950 shadow-[0_0_18px_rgba(251,191,36,.5)]">Optimize Portfolio</button>
+        </div>
+        <div className="mt-7 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-xl border border-amber-400/30 bg-slate-950/60 p-4" aria-live="polite">
+            <p className="text-xs uppercase tracking-widest text-amber-300">Portfolio allocation</p>
+            <div className="mt-5 grid gap-4">{assets.map((name,i)=><div key={name}><div className="flex justify-between text-xs"><span>{name}</span><span>{((result??baseline).weights[i]*100).toFixed(0)}%</span></div><div className="mt-2 h-4 overflow-hidden rounded bg-slate-800"><div className="h-full rounded transition-all duration-700" style={{width:((result??baseline).weights[i]*100)+"%",background:["#22d3ee","#a78bfa","#fbbf24"][i]}}/></div></div>)}</div>
+            <p className="mt-4 text-xs text-slate-400">{result?"Optimized allocation • weights sum to 100%":"Baseline allocation • 40/40/20"}</p>
+          </div>
+          <div className="rounded-xl border border-cyan-400/30 bg-slate-950/60 p-4" aria-live="polite">
+            <p className="text-xs uppercase tracking-widest text-cyan-300">Annualized model metrics</p>
+            <div className="mt-4 grid gap-3">{[["Expected return",((result??baseline).ret*100).toFixed(2)+"%"],["Volatility",((result??baseline).vol*100).toFixed(2)+"%"],["Sharpe ratio",((result??baseline).sharpe).toFixed(2)]].map(([label,value])=><div key={label} className="flex items-center justify-between rounded-lg border border-slate-700 p-3"><span className="text-xs text-slate-300">{label}</span><span className="font-mono text-lg text-cyan-300">{value}</span></div>)}</div>
+            <p className="mt-4 text-xs text-slate-400">Grid search in 2% increments • assumed risk-free rate 2% • no leverage or shorting.</p>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-xl border border-amber-400/30 bg-slate-950/60 p-4"><p className="text-xs uppercase tracking-widest text-amber-300">Capital distribution</p><div className="mt-5 flex flex-wrap items-center justify-center gap-6"><div role="img" aria-label="Portfolio allocation donut chart" className="grid size-40 place-items-center rounded-full shadow-[0_0_24px_rgba(251,191,36,.2)]" style={{background:"conic-gradient("+pie+")"}}><div className="grid size-28 place-items-center rounded-full bg-[#080f25] font-mono text-sm">{money(capital)}</div></div><div className="grid gap-3">{assets.map((name,i)=><div key={name} className="flex items-center gap-2 text-xs"><span className="size-3 rounded-full" style={{background:colors[i]}}/>{name}: {money(capital*current.weights[i])}</div>)}</div></div></div>
+          <div className="rounded-xl border border-cyan-400/30 bg-slate-950/60 p-4"><p className="text-xs uppercase tracking-widest text-cyan-300">Hypothetical growth • {years} years</p><svg viewBox="0 0 340 175" className="mt-3 w-full" role="img" aria-label="Illustrative compounded growth comparison"><path d="M40 15 V145 H320" stroke="#64748b" fill="none"/>{[25,65,105,145].map(y=><path key={y} d={"M40 "+y+" H320"} stroke="#334155" strokeDasharray="3 5"/>)}<polyline points={curve(baseline.ret)} stroke="#a78bfa" strokeWidth="2" strokeDasharray="5 4" fill="none"/><polyline points={curve(current.ret)} stroke="#22d3ee" strokeWidth="3" fill="none"/><text x="40" y="165" fill="#94a3b8" fontSize="10">Today</text><text x="320" y="165" textAnchor="end" fill="#94a3b8" fontSize="10">Year {years}</text></svg><div className="flex flex-wrap justify-between gap-2 text-xs"><span className="text-violet-300">Baseline: {money(capital*Math.pow(1+baseline.ret,years))}</span><span className="text-cyan-300">Selected: {money(capital*Math.pow(1+current.ret,years))}</span></div><p className="mt-3 text-xs text-slate-400">Constant assumed return; excludes fees, taxes and market fluctuations.</p></div>
+        </div>
+        <p className="mt-5 text-xs text-slate-400">Model assumptions: annual expected returns 9%, 3.5%, 16%; volatility 18%, 6%, 55% for equities, bonds and crypto respectively. Hypothetical inputs, not forecasts.</p>
+      </div>
+    </div>
+  </section>;
 }
