@@ -127,6 +127,13 @@ export const portfolio = {
       programHref: "https://www.universityofgalway.ie/",
     },
     {
+      title: "235: Playing Games with Reinforcement Learning",
+      detail:
+        "CodeSignal / edX · Verified Certificate · Issued Dec 23, 2026 · Credential ID fe574e777d3f42cca40ed1cb16554db6",
+      verified: true,
+      href: "https://courses.edx.org/certificates/fe574e777d3f42cca40ed1cb16554db6",
+    },
+    {
       title: "CD0223EN: Monitoring and Observability for Application Developers",
       detail:
         "IBM / edX · Verified Certificate · Issued Nov 14, 2026 · Credential ID 9acadc313fe9437e8894d3426e79869e",
