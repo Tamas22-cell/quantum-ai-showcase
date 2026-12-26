@@ -127,6 +127,13 @@ export const portfolio = {
       programHref: "https://www.universityofgalway.ie/",
     },
     {
+      title: "39: Predictive Modeling with Python",
+      detail:
+        "CodeSignal / edX · Verified Certificate · Issued Dec 25, 2026 · Credential ID c919b322f2cc48f890627699d05bf39c",
+      verified: true,
+      href: "https://courses.edx.org/certificates/c919b322f2cc48f890627699d05bf39c",
+    },
+    {
       title: "235: Playing Games with Reinforcement Learning",
       detail:
         "CodeSignal / edX · Verified Certificate · Issued Dec 23, 2026 · Credential ID fe574e777d3f42cca40ed1cb16554db6",
