@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const diplomaImage = "/certificates/university-of-galway-quantum-computing.webp";
+const diplomaImage = "/certificates/e55ac194-e9f4-41da-9cd7-6eef1042af6b.webp";
 
 export const Route = createFileRoute("/certificate/galway")({
   head: () => ({
