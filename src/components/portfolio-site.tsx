@@ -1461,7 +1461,7 @@ export function PortfolioSite() {
             <div className="grid gap-4 md:grid-cols-2">
               {portfolio.certifications.map((item, index) => {
                 const verified = (item as { verified?: boolean }).verified === true;
-                const preview = "previewHref" in item ? item.previewHref : item.href === "/certificate/heisenberg" ? "/certificates/heisenberg-institute-quantum-computing.webp" : item.href === "/certificate/galway" ? "/certificates/university-of-galway-quantum-computing.webp" : null;
+                const preview = "previewHref" in item ? item.previewHref : item.href === "/certificate/heisenberg" ? "/certificates/heisenberg-institute-quantum-computing.webp" : item.href === "/certificate/galway" ? "/certificates/e55ac194-e9f4-41da-9cd7-6eef1042af6b.webp" : null;
                 return (
                   <div
                     key={index}
