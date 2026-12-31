@@ -104,6 +104,13 @@ export const portfolio = {
   ],
   certifications: [
     {
+      title: "IBM Data Science",
+      detail: "IBM / Coursera · Professional Certificate · 12 courses · Issued Dec 31, 2026",
+      verified: false,
+      href: "https://www.coursera.org/verify/professional-cert/SFK9VTI995WJ",
+      programHref: "https://www.coursera.org/professional-certificates/ibm-data-science",
+    },
+    {
       title: "IBM Generative AI Engineering",
       detail: "IBM / Coursera · Professional Certificate · 16 courses · Issued May 15, 2026",
       verified: false,
