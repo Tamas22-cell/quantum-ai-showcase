@@ -1553,6 +1553,11 @@ export function PortfolioSite() {
             <h2 className="text-sm font-semibold">{certificatePreview?.title}</h2>
             <button type="button" aria-label="Close certificate" onClick={() => certificateDialog.current?.close()} className="rounded border border-border p-2"><X className="size-5" /></button>
           </div>
+          {certificatePreview?.src === "/certificates/certificate_8_december_2026.png" && (
+            <div className="mb-4 text-center">
+              <a href="https://www.universityofgalway.ie/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-medium text-primary underline underline-offset-4">University of Galway — Official Website <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+            </div>
+          )}
           {certificatePreview && <img src={certificatePreview.src} alt={certificatePreview.title} className="mx-auto h-auto max-w-full" />}
         </dialog>
 
